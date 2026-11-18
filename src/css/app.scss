@@ -1,5 +1,6 @@
 @import 'colors';
 @import 'typography';
+@import 'card';
 
 ::-webkit-scrollbar {
   width: 6px;
@@ -27,4 +28,9 @@
 body {
   font-family: 'Roboto', sans-serif;
   letter-spacing: 0.01em;
+}
+
+.default-page {
+  max-width: 1080px;
+  margin: 0 auto;
 }

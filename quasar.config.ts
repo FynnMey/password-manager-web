@@ -1,4 +1,5 @@
 import { defineConfig } from '#q-app'
+import fs from 'node:fs'
 
 export default defineConfig((ctx) => {
   return {
@@ -40,7 +41,11 @@ export default defineConfig((ctx) => {
     },
 
     devServer: {
-      open: true
+      open: true,
+      https: {
+        key: fs.readFileSync('dev/cert-key.pem'),
+        cert: fs.readFileSync('dev/cert.pem')
+      }
     },
 
     framework: {
@@ -93,8 +98,6 @@ export default defineConfig((ctx) => {
             ...rolldownConfig.resolve.alias
           }
         }
-        // Do NOT return the config object — extendRolldownConfig() would
-        // deep-merge it again, duplicating arrays like transform.target.
       }
     }
   }

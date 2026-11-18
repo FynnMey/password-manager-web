@@ -10,6 +10,7 @@ const showPassword = ref(false)
 
 const props = withDefaults(defineProps<{
   label?: string
+  placeholder?: string
   type?: QInputType
   icon?: string
   hint?: string
@@ -36,6 +37,7 @@ const inputType = computed(() => {
       v-model="model"
       :type="inputType"
       :label="label"
+      :placeholder="placeholder"
       :hint="hint"
       :disable="disable"
       :autogrow="autogrow || type === 'textarea'"

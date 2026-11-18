@@ -11,7 +11,7 @@ import ActionBar from "@/components/dashboard/ActionBar.vue";
 </script>
 
 <template>
-  <div class="dashboard">
+  <div class="default-page">
     <div class="page-header row items-center justify-between">
       <div>
         <div class="page-title">Dashboard</div>
@@ -31,8 +31,4 @@ import ActionBar from "@/components/dashboard/ActionBar.vue";
 </template>
 
 <style scoped lang="scss">
-.dashboard {
-  max-width: 1200px;
-  margin: 0 auto;
-}
 </style>

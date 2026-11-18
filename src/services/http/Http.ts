@@ -4,7 +4,10 @@ import { ReturnType } from "@/types/Request/ReturnType";
 export class Http {
   private readonly baseUrl: string
 
-  constructor(baseUrl: string = 'http://localhost:5000') {
+  private baseURL = import.meta.env.QCLI_BASEURL;
+
+  constructor(baseUrl: string = this.baseURL) {
+    console.log(this.baseURL)
     this.baseUrl = baseUrl.replace(/\/$/, '')
   }
 

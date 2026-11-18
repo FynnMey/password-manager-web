@@ -22,6 +22,8 @@ node_modules
 
 /public/wasm
 
+/dev
+
 # Log files
 npm-debug.log*
 yarn-debug.log*

@@ -43,9 +43,9 @@ const toggleLeftDrawer = () => {
       <div class="vault-header__right row items-center q-gutter-sm">
         <span class="vault-header__version">v{{ $q.version }}</span>
 
-        <div v-if="user.isAuthenticated" class="vault-header__avatar">
+        <router-link v-if="user.isAuthenticated" to="/profile" class="vault-header__avatar" style="text-decoration: none;">
           <basic-icon name="person" size="16px" color="secondary" />
-        </div>
+        </router-link>
       </div>
     </q-toolbar>
   </q-header>

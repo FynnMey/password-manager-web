@@ -42,7 +42,9 @@ declare module 'vue-router/auto-routes' {
       | '//login'
       | '//logout'
       | '//open/vault'
+      | '//premium/(index)'
       | '//premium/create'
+      | '//profile'
     >,
     '//(index)': RouteRecordInfo<
       '//(index)',
@@ -86,9 +88,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '//premium/(index)': RouteRecordInfo<
+      '//premium/(index)',
+      '/premium',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '//premium/create': RouteRecordInfo<
       '//premium/create',
       '/premium/create',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '//profile': RouteRecordInfo<
+      '//profile',
+      '/profile',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -122,7 +138,9 @@ declare module 'vue-router/auto-routes' {
         | '//login'
         | '//logout'
         | '//open/vault'
+        | '//premium/(index)'
         | '//premium/create'
+        | '//profile'
       views:
         | 'default'
       pathParamNames:
@@ -176,9 +194,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'src/pages/index/premium/(index).vue': {
+      routes:
+        | '//premium/(index)'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/index/premium/create.vue': {
       routes:
         | '//premium/create'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/index/profile.vue': {
+      routes:
+        | '//profile'
       views:
         | never
       pathParamNames:

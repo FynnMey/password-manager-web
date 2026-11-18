@@ -12,6 +12,12 @@ export const useNavigationItems: NavigationLinkProps[] = [
     link: "/#"
   },
   {
+    label: "Profil",
+    caption: "Benutzerkonto & Einstellungen",
+    icon: "person",
+    link: "/#/profile"
+  },
+  {
     label: "Masterpassword",
     caption: "Neues Masterpassword",
     icon: "school",

@@ -8,7 +8,8 @@
   "private": true,
   "scripts": {
     "dev": "quasar dev",
-    "devBex": "quasar dev -m bex",
+    "dev:mobile": "env-cmd -f .env.mobile quasar dev -m capacitor -T android --hostname 192.168.1.73",
+    "dev:bex": "quasar dev -m bex",
     "build": "quasar build",
     "typecheck": "vue-tsc --noEmit",
     "postinstall": "quasar prepare --silent"
@@ -16,6 +17,7 @@
   "dependencies": {
     "@quasar/extras": "^2.0.3",
     "crypto": "^1.0.1",
+    "env-cmd": "^11.0.0",
     "pinia": "^4.0.2",
     "pinia-plugin-persistedstate": "^4.7.1",
     "quasar": "^2.25.0",

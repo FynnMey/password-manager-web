@@ -12,7 +12,11 @@ const props = withDefaults(defineProps<NavigationLinkProps>(), {
 })
 
 const route = useRoute()
-const isActive = computed(() => props.link !== '#' && route.path === props.link)
+const isActive = computed(() => {
+  if (!props.link || props.link === '#') return false
+  const cleanLink = props.link.replace('/#', '') || '/'
+  return route.path === cleanLink || route.path === props.link
+})
 </script>
 
 <template>
