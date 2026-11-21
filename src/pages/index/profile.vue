@@ -9,6 +9,7 @@ import BasicDivider from '@/components/common/divider/BasicDivider.vue'
 import BasicIcon from '@/components/common/icon/BasicIcon.vue'
 import PremiumCard from "@/components/profile/PremiumCard.vue"
 import UserData from "@/components/profile/UserData.vue"
+import DataManagment from "@/components/profile/DataManagment.vue";
 
 const userStore = useUserStore()
 const { name, lastName, email, isPremium, isAdmin, canaryValue } = storeToRefs(userStore)
@@ -17,14 +18,6 @@ const fullName = computed(() => {
   const parts = [name.value, lastName.value].filter(Boolean)
   return parts.length > 0 ? parts.join(' ') : 'Benutzer'
 })
-
-const handleImport = () => {
-  // Macht erstmal noch nichts
-}
-
-const handleExport = () => {
-  // Macht erstmal noch nichts
-}
 </script>
 
 <template>
@@ -99,40 +92,9 @@ const handleExport = () => {
 
         <premium-card />
 
-        <basic-card max-width="100%">
-          <div class="card-title q-mb-sm">Datensicherung & Verwaltung</div>
-          <div class="card-subtitle q-mb-md">
-            Exportiere deine verschlüsselten Tresordaten oder importiere Passwörter aus anderen Managern
-          </div>
+        <data-managment />
 
-          <basic-divider label="Tresor-Transfer" class="q-mb-md" />
 
-          <div class="row q-col-gutter-md">
-            <div class="col-12 col-sm-6">
-              <basic-button
-                label="Import Passwörter"
-                icon="file_upload"
-                variant="secondary"
-                type="button"
-                @click="handleImport"
-              />
-            </div>
-            <div class="col-12 col-sm-6">
-              <basic-button
-                label="Export Passwörter"
-                icon="file_download"
-                variant="ghost"
-                type="button"
-                @click="handleExport"
-              />
-            </div>
-          </div>
-
-          <div class="row items-center justify-center q-gutter-xs q-mt-lg">
-            <basic-icon name="shield" size="14px" color="positive" />
-            <span class="security-label">End-to-End verschlüsselt</span>
-          </div>
-        </basic-card>
       </div>
     </div>
   </div>

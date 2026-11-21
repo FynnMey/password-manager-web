@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Http } from "@/services/http/Http"
+import { useIconStore } from "@/stores/iconStore"
 import { ref, watch } from "vue"
 import BasicIconBox from "@/components/common/icon/BasicIconBox.vue"
 import BasicIcon from "@/components/common/icon/BasicIcon.vue"
@@ -10,7 +10,7 @@ const props = defineProps<{
   noFullWidth?: boolean
 }>()
 const image = ref<null | string>(null)
-const http = new Http()
+const iconStore = useIconStore()
 watch(
   () => props.url,
   (newUrl) => {
@@ -18,13 +18,9 @@ watch(
       image.value = null
       return
     }
-    http.post<string>('api/icon', { url: newUrl })
-      .then(res => {
-        image.value = res.data
-      })
-      .catch(() => {
-        image.value = null
-      })
+    iconStore.getIcon(newUrl).then(icon => {
+      if (props.url === newUrl) image.value = icon
+    })
   },
   { immediate: true }
 )
