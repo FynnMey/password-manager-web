@@ -5,6 +5,7 @@ export default defineConfig((ctx) => {
   return {
     boot: [
       'auth',
+      'isAdminAvailable',
       'refetchToken',
       'openVault',
       'getAllVaultFields',

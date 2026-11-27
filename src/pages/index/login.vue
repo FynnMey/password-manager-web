@@ -11,6 +11,12 @@ import BasicIcon from '@/components/common/icon/BasicIcon.vue'
 import BasicErrorBanner from '@/components/common/error/BasicErrorBanner.vue'
 import { useRouter } from 'vue-router'
 
+definePage({
+  meta: {
+    public: true
+  }
+})
+
 const router = useRouter()
 const user = useUserStore()
 const { email } = storeToRefs(user)

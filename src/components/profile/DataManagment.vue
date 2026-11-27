@@ -4,16 +4,13 @@ import BasicIcon from "@/components/common/icon/BasicIcon.vue"
 import BasicDivider from "@/components/common/divider/BasicDivider.vue"
 import BasicCard from "@/components/common/card/BasicCard.vue"
 import { ref } from "vue"
-import {Http} from "@/services/http/Http";
-import {useEntry} from "@/composabiles/useEntry";
+import {useEntry} from "@/composabiles/useEntry"
 
 const filefield = ref<HTMLInputElement | null>(null)
 
 const handleImport = () => {
   filefield.value?.click()
 }
-
-const http = new Http()
 
 const { createEntry } = useEntry()
 
@@ -96,4 +93,8 @@ const handleExport = () => {
 </template>
 
 <style scoped lang="scss">
+.security-label {
+  color: $text-muted;
+  font-size: 12px;
+}
 </style>

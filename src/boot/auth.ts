@@ -8,14 +8,12 @@ export default defineBoot(({ router }) => {
   router.beforeEach((to) => {
     const isLoggedIn = Boolean(user.id)
 
-    if (!isLoggedIn && to.path !== '/login') {
+    if (!isLoggedIn && !to.meta.public)
       return { path: '/login' }
-    }
   })
 
   watch(() => user.isAuthenticated, () => {
-    if (!user.isAuthenticated) {
+    if (!user.isAuthenticated)
       router.push('/login')
-    }
   })
 })

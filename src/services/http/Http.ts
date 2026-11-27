@@ -82,4 +82,10 @@ export class Http {
       }
     })
   }
+
+  public get<T>(endpoint: string): Promise<ReturnType<T>> {
+    return this.request<ReturnType<T>>(endpoint, {
+      method: 'GET'
+    })
+  }
 }

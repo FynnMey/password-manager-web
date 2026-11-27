@@ -37,6 +37,7 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       Record<never, never>,
       | '//(index)'
+      | '//create/admin'
       | '//create/masterPassword'
       | '//create/password'
       | '//login'
@@ -49,6 +50,13 @@ declare module 'vue-router/auto-routes' {
     '//(index)': RouteRecordInfo<
       '//(index)',
       '/',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '//create/admin': RouteRecordInfo<
+      '//create/admin',
+      '/create/admin',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -133,6 +141,7 @@ declare module 'vue-router/auto-routes' {
       routes:
         | '/'
         | '//(index)'
+        | '//create/admin'
         | '//create/masterPassword'
         | '//create/password'
         | '//login'
@@ -149,6 +158,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/index/(index).vue': {
       routes:
         | '//(index)'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/index/create/admin.vue': {
+      routes:
+        | '//create/admin'
       views:
         | never
       pathParamNames:
