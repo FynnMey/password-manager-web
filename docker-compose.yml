@@ -1,0 +1,14 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        QCLI_BASEURL: https://pw-manager.luxfade.de
+    container_name: password-manager-frontend
+    restart: unless-stopped
+    networks:
+      - proxy
+
+    ports:
+      - "127.0.0.1:8080:80"

@@ -1,0 +1,12 @@
+node_modules
+dist
+.quasar
+.git
+.idea
+.vscode
+dev
+.env*
+src-capacitor
+src-electron
+src-bex
+*.log

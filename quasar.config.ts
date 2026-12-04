@@ -43,10 +43,14 @@ export default defineConfig((ctx) => {
 
     devServer: {
       open: true,
-      https: {
-        key: fs.readFileSync('dev/cert-key.pem'),
-        cert: fs.readFileSync('dev/cert.pem')
-      }
+      ...(ctx.dev
+        ? {
+            https: {
+              key: fs.readFileSync('dev/cert-key.pem'),
+              cert: fs.readFileSync('dev/cert.pem')
+            }
+          }
+        : {})
     },
 
     framework: {
