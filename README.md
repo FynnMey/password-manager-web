@@ -4,6 +4,8 @@
 > Die Anwendung ist noch nicht fertiggestellt. Einige Features und Funktionen werden derzeit noch aktiv bearbeitet und erweitert.
 ## Local SSL/HTTPS Setup (mkcert)
 For mobile development and testing, modern browsers and Android WebViews require a secure context (HTTPS) for APIs such as `crypto.subtle`.
+## git pull && docker compose up -d --build
+
 ### 1. Install mkcert
 If not installed yet, install `mkcert` via WinGet or Chocolatey:
 ```powershell
@@ -52,3 +54,4 @@ quasar build
 ### Customize the configuration
 
 See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-file).
+
