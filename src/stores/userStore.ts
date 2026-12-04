@@ -20,7 +20,12 @@ export const useUserStore = defineStore('userStore', {
   }),
 
   getters: {
-    isAuthenticated: (state) => Boolean(state.id || state.token)
+    isAuthenticated: (state) => Boolean(state.id || state.token),
+    userHasMasterPassword: (state) => {
+      if (state.salt === "" && state.canaryValue === "")
+        return false
+      return true
+    }
   },
 
   actions: {

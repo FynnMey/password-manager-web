@@ -1,7 +1,5 @@
 import { defineBoot } from '#q-app'
-import {Http} from "@/services/http/Http";
-import {useUserStore} from "@/stores/userStore";
-import {LoginRequest} from "@/types/Request/LoginRequest";
+import {useUserStore} from "@/stores/userStore"
 
 export default defineBoot(async ({ router }) => {
   const user = useUserStore()

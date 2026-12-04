@@ -9,6 +9,7 @@ import {Http} from "@/services/http/Http"
 import {useCryptoStore} from "@/stores/cryptoStore"
 import {storeToRefs} from "pinia"
 import {useUserStore} from "@/stores/userStore"
+import {useRouter} from "vue-router";
 
 const masterPassword = ref('')
 const confirmPassword = ref('')
@@ -18,15 +19,19 @@ const userStore = useUserStore()
 
 const { salt } = storeToRefs(userStore)
 
+const router = useRouter()
+
 const saveMasterPassword = async () => {
   await vaultStore.openVault(masterPassword.value)
-  console.log(await vaultStore.encrypt('geheim'))
 
   const http = new Http()
-  http.post('/api/user/register', {
+  const request = await http.post<boolean>('/api/user/register', {
     "canaryValue": await vaultStore.encrypt('geheim'),
     "salt": salt.value
   })
+
+  if (request.success && request.data)
+    router.push('/')
 }
 
 const tips = [
