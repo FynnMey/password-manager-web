@@ -47,6 +47,7 @@ declare module 'vue-router/auto-routes' {
       | '//premium/(index)'
       | '//premium/create'
       | '//profile'
+      | '//update'
     >,
     '//(index)': RouteRecordInfo<
       '//(index)',
@@ -125,6 +126,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '//update': RouteRecordInfo<
+      '//update',
+      '/update',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/[...path]': RouteRecordInfo<
       '/[...path]',
       '/:path(.*)',
@@ -159,6 +167,7 @@ declare module 'vue-router/auto-routes' {
         | '//premium/(index)'
         | '//premium/create'
         | '//profile'
+        | '//update'
       views:
         | 'default'
       pathParamNames:
@@ -247,6 +256,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/index/profile.vue': {
       routes:
         | '//profile'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/index/update.vue': {
+      routes:
+        | '//update'
       views:
         | never
       pathParamNames:

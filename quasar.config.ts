@@ -4,6 +4,7 @@ import fs from 'node:fs'
 export default defineConfig((ctx) => {
   return {
     boot: [
+      'appHasVersion',
       'auth',
       'isAdminAvailable',
       'refetchToken',
