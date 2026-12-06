@@ -18,7 +18,7 @@ export default defineBoot(async ({ app, router }) => {
     app.mount('#q-app')
   }
 
-  if (!Platform.is.mobile) {
+  if (Platform.is.mobile) {
     const currentAppVersion = import.meta.env.QCLI_App_VERSION
     const result = await http.get<string>('/api/version')
 
