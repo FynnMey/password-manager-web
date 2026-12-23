@@ -43,6 +43,11 @@
   dependencies:
     tslib "^2.1.0"
 
+"@capacitor/splash-screen@^9.0.3":
+  version "9.0.3"
+  resolved "https://registry.yarnpkg.com/@capacitor/splash-screen/-/splash-screen-9.0.3.tgz#0cafc8b88325865de786c575f23a99860d3ecced"
+  integrity sha512-eqi3QjHHFw1DWLmKQyr2V6pMJRI/9sZlsUdTPKBiABs+my9NX9NmpsVkwLy/RKag2Opnd6Ztm2PCnCWytHJMZw==
+
 "@ionic/cli-framework-output@^2.2.8":
   version "2.2.8"
   resolved "https://registry.yarnpkg.com/@ionic/cli-framework-output/-/cli-framework-output-2.2.8.tgz#29d541acc7773a6aaceec5f3b079937fbcef5402"
