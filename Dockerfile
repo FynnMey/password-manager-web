@@ -7,7 +7,6 @@ COPY . .
 
 ARG QCLI_BASEURL
 ARG QCLI_App_VERSION
-RUN yarn build
 
 RUN --mount=type=cache,target=/usr/local/share/.cache/yarn \
     yarn install --frozen-lockfile
