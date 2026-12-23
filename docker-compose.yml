@@ -3,6 +3,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        QCLI_BASEURL: ${QCLI_BASEURL}
+        QCLI_App_VERSION: ${QCLI_App_VERSION}
     container_name: password-manager-frontend
     restart: unless-stopped
     networks:
