@@ -54,7 +54,7 @@ const handleLogin = async () => {
           <basic-icon name="lock" size="28px" color="white" />
         </basic-icon-box>
         <div class="page-title gradient-text">Willkommen zurück</div>
-        <div class="card-subtitle q-mt-xs">Melde dich bei VaultGuard an</div>
+        <div class="card-subtitle q-mt-xs">Melde dich bei Tavlo an</div>
       </div>
 
       <basic-error-banner :message="errorMessage" class="q-mb-md" />

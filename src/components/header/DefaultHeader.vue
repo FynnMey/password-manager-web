@@ -37,7 +37,7 @@ const appVersion = import.meta.env.QCLI_App_VERSION
         <basic-icon-box size="sm" variant="gradient">
           <basic-icon name="lock" size="18px" color="white" />
         </basic-icon-box>
-        <span class="vault-header__title">VaultGuard</span>
+        <span class="vault-header__title">Tavlo</span>
       </router-link>
 
       <q-space />

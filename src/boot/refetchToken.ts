@@ -7,6 +7,7 @@ export default defineBoot(async ({ router }) => {
     const refreshed = await user.refreshToken()
     console.log("refreshed: ", refreshed)
     if (!refreshed) {
+      await user.resetAuth()
       await router.push('/login')
     }
   }

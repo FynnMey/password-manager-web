@@ -53,7 +53,7 @@ const handleActivate = async () => {
         </basic-icon-box>
         <div class="page-title gradient-text">Premium aktivieren</div>
         <div class="card-subtitle q-mt-xs">
-          Schalte alle Vorteile und erweiterten Sicherheitsfunktionen von VaultGuard frei
+          Schalte alle Vorteile und erweiterten Sicherheitsfunktionen von Tavlo frei
         </div>
       </div>
 

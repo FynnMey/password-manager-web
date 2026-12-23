@@ -33,7 +33,7 @@ const goToPremium = () => {
           </basic-icon-box>
           <div>
             <div class="card-title">
-              {{ isPremium ? 'Premium-Mitgliedschaft aktiv' : 'VaultGuard Premium' }}
+              {{ isPremium ? 'Premium-Mitgliedschaft aktiv' : 'Tavlo Premium' }}
             </div>
             <div class="card-subtitle q-mt-xs">
               {{
