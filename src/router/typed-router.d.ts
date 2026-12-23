@@ -40,6 +40,7 @@ declare module 'vue-router/auto-routes' {
       | '//create/admin'
       | '//create/masterPassword'
       | '//create/password'
+      | '//create/passwordGenerator'
       | '//create/user'
       | '//login'
       | '//logout'
@@ -73,6 +74,13 @@ declare module 'vue-router/auto-routes' {
     '//create/password': RouteRecordInfo<
       '//create/password',
       '/create/password',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '//create/passwordGenerator': RouteRecordInfo<
+      '//create/passwordGenerator',
+      '/create/passwordGenerator',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -160,6 +168,7 @@ declare module 'vue-router/auto-routes' {
         | '//create/admin'
         | '//create/masterPassword'
         | '//create/password'
+        | '//create/passwordGenerator'
         | '//create/user'
         | '//login'
         | '//logout'
@@ -200,6 +209,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/index/create/password.vue': {
       routes:
         | '//create/password'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/index/create/passwordGenerator.vue': {
+      routes:
+        | '//create/passwordGenerator'
       views:
         | never
       pathParamNames:

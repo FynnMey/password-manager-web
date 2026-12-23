@@ -4,7 +4,7 @@ import {storeToRefs} from "pinia"
 import {computed, Ref} from "vue";
 
 const userStore = useUserStore()
-const { isAdmin } = storeToRefs(userStore)
+const { isAdmin, isPremium } = storeToRefs(userStore)
 
 export const useNavigationItems: Ref<NavigationLinkProps[]> = computed(() => [
   {
@@ -30,6 +30,13 @@ export const useNavigationItems: Ref<NavigationLinkProps[]> = computed(() => [
       caption: "neuen user",
       icon: "add",
       link: "/#/create/user"
+    },
+  ] : []),
+  ...(isPremium.value ? [
+    {
+      label: "Password Generator",
+      icon: "key",
+      link: "/#/create/passwordGenerator"
     },
   ] : []),
   {

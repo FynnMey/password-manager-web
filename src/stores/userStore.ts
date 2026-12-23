@@ -33,7 +33,6 @@ export const useUserStore = defineStore('userStore', {
       const http = new Http()
 
       const req = await http.post<LoginRequest>('/api/auth/login', { email, password })
-      console.log(req)
       if (req.success) {
         const user = req.data.user
 
