@@ -55,3 +55,5 @@ quasar build
 
 See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-file).
 
+git tag v0.0.10
+git push origin v0.0.10

@@ -6,7 +6,6 @@ dist
 .vscode
 dev
 .env*
-!.env.production
 src-capacitor
 src-electron
 src-bex
