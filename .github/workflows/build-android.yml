@@ -32,7 +32,15 @@ jobs:
         run: yarn install --frozen-lockfile
 
       - name: Build Quasar for Capacitor
-        run: yarn quasar build -m capacitor -T android --skip-pkg
+        env:
+          QCLI_BASEURL: ${{ vars.QCLI_BASEURL }}
+        run: |
+          if [ -z "$QCLI_BASEURL" ]; then
+            echo "Error: QCLI_BASEURL variable is not set" >&2
+            exit 1
+          fi
+          export QCLI_App_VERSION="${GITHUB_REF_NAME#v}"
+          yarn quasar build -m capacitor -T android --skip-pkg
 
       - name: Build APK
         working-directory: src-capacitor/android

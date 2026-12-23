@@ -8,9 +8,6 @@ COPY . .
 RUN --mount=type=cache,target=/usr/local/share/.cache/yarn \
     yarn install --frozen-lockfile
 
-ARG QCLI_BASEURL=https://pw-manager.luxfade.de
-ENV QCLI_BASEURL=$QCLI_BASEURL
-
 RUN yarn build
 
 FROM nginx:alpine

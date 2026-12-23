@@ -19,14 +19,18 @@ export default defineBoot(async ({ app, router }) => {
   }
 
   if (Platform.is.mobile) {
-    const currentAppVersion = import.meta.env.QCLI_App_VERSION
-    const result = await http.get<string>('/api/version')
+    try {
+      const currentAppVersion = import.meta.env.QCLI_App_VERSION
+      const result = await http.get<string>('/api/version')
 
-    if (currentAppVersion !== result.data) {
-      await loadUpdatePage()
-      disableRouting()
+      if (result.success && currentAppVersion !== result.data) {
+        await loadUpdatePage()
+        disableRouting()
 
-      return new Promise(() => {})
+        return new Promise(() => {})
+      }
+    } catch (error) {
+      console.error('[appHasVersion] Versionsprüfung fehlgeschlagen:', error)
     }
   }
 })
