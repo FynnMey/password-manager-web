@@ -31,6 +31,12 @@ export const useNavigationItems: Ref<NavigationLinkProps[]> = computed(() => [
       icon: "add",
       link: "/#/create/user"
     },
+    {
+      label: "Alle User",
+      caption: "alle user",
+      icon: "list",
+      link: "/#/admin/all-users"
+    },
   ] : []),
   ...(isPremium.value ? [
     {

@@ -84,8 +84,17 @@ export class Http {
   }
 
   public get<T>(endpoint: string): Promise<ReturnType<T>> {
+    const user = useUserStore()
+    const defaultHeaders: Record<string, string> = {}
+    if (user.accessToken) {
+      defaultHeaders['Authorization'] = `Bearer ${user.accessToken}`
+    }
+
     return this.request<ReturnType<T>>(endpoint, {
-      method: 'GET'
+      method: 'GET',
+      headers: {
+        ...defaultHeaders,
+      }
     })
   }
 }
