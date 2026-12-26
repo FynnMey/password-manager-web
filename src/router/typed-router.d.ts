@@ -37,7 +37,8 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       Record<never, never>,
       | '//(index)'
-      | '//admin/all-users'
+      | '//admin/allUsers'
+      | '//admin/updateAppVersion'
       | '//create/admin'
       | '//create/masterPassword'
       | '//create/password'
@@ -58,9 +59,16 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '//admin/all-users': RouteRecordInfo<
-      '//admin/all-users',
-      '/admin/all-users',
+    '//admin/allUsers': RouteRecordInfo<
+      '//admin/allUsers',
+      '/admin/allUsers',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '//admin/updateAppVersion': RouteRecordInfo<
+      '//admin/updateAppVersion',
+      '/admin/updateAppVersion',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -173,7 +181,8 @@ declare module 'vue-router/auto-routes' {
       routes:
         | '/'
         | '//(index)'
-        | '//admin/all-users'
+        | '//admin/allUsers'
+        | '//admin/updateAppVersion'
         | '//create/admin'
         | '//create/masterPassword'
         | '//create/password'
@@ -199,9 +208,17 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/index/admin/all-users.vue': {
+    'src/pages/index/admin/allUsers.vue': {
       routes:
-        | '//admin/all-users'
+        | '//admin/allUsers'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/index/admin/updateAppVersion.vue': {
+      routes:
+        | '//admin/updateAppVersion'
       views:
         | never
       pathParamNames:
